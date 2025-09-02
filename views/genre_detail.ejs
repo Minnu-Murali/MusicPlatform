@@ -1,0 +1,13 @@
+<%- include('partials/nav', { title: `Genre: ${genreName}` }) %>
+
+<h2>Genre: <%= genreName %></h2>
+<ul>
+  <% songs.forEach(song => { %>
+    <li>
+      <a href="/music/<%= song.id %>"><%= song.title %> by <%= song.artist %></a>
+      — $<%= song.price.toFixed(2) %>
+    </li>
+  <% }) %>
+</ul>
+
+<%- include('partials/footer') %>

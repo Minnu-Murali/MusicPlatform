@@ -1,0 +1,11 @@
+<%- include('partials/nav', { title: 'Your Cart' }) %>
+<h2>Your Cart</h2>
+<ul>
+  <% cart.forEach(item => { %>
+    <li>
+      <%= item.title %> - $<%= item.price %> x <%= item.quantity %>
+      = $<%= (item.price * item.quantity).toFixed(2) %>
+    </li>
+  <% }) %>
+</ul>
+<%- include('partials/footer') %>

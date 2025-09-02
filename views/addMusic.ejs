@@ -1,0 +1,29 @@
+<%- include('partials/nav', { title: 'Add Music' }) %>
+
+<h2>Available Music</h2>
+
+<ul>
+  <% if (musicList.length > 0) { %>
+    <% musicList.forEach(music => { %>
+      <li>
+        <strong><%= music.title %></strong> by <%= music.artist %> (<%= music.genre %>)
+        
+        <!-- Download button (simulated link or POST depending on your logic) -->
+        <form method="POST" action="/download" style="display:inline;">
+          <input type="hidden" name="musicId" value="<%= music._id %>">
+          <button type="submit">Download</button>
+        </form>
+
+        <!-- Add to Playlist button -->
+        <form method="POST" action="/add-to-playlist" style="display:inline;">
+          <input type="hidden" name="musicId" value="<%= music._id %>">
+          <button type="submit">Add to Playlist</button>
+        </form>
+      </li>
+    <% }) %>
+  <% } else { %>
+    <li>No music found.</li>
+  <% } %>
+</ul>
+
+<%- include('partials/footer') %>

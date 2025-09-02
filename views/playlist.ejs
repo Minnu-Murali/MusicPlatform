@@ -1,0 +1,14 @@
+<%- include('partials/nav', { title: 'Your Playlist' }) %>
+
+<h2>Your Playlist</h2>
+<ul>
+  <% if (playlist.length > 0) { %>
+    <% playlist.forEach(item => { %>
+      <li><%= item.music.title %> by <%= item.music.artist %> (<%= item.music.genre %>)</li>
+    <% }) %>
+  <% } else { %>
+    <li>Your playlist is empty.</li>
+  <% } %>
+</ul>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,19 @@
+<%- include('partials/nav', { title: 'Profile' }) %>
+
+<h2>Profile</h2>
+<p>Welcome, <strong><%= session.username %></strong>!</p>
+<p>
+  <a href="/edit-profile">Edit Profile</a> |
+  <a href="/purchase-history">History</a>
+</p>
+
+<% if (!session.user?.isPremium) { %>
+  <p style="color: red;">You are on a Free Trial account.</p>
+  <form method="POST" action="/upgrade-premium" onsubmit="return confirm('Are you sure you want to upgrade to a Premium account?')">
+    <button type="submit">Upgrade to Premium</button>
+  </form>
+<% } else { %>
+  <p style="color: green;">You are a Premium User 🎉</p>
+<% } %>
+
+<%- include('partials/footer') %>

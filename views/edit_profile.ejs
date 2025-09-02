@@ -1,0 +1,9 @@
+<%- include('partials/nav', { title: 'Edit Profile' }) %>
+
+<h2>Edit Profile</h2>
+<form method="POST" action="/edit-profile">
+  <label>New Username: <input type="text" name="username" required></label><br>
+  <button type="submit">Save</button>
+</form>
+
+<%- include('partials/footer') %>

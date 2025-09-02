@@ -1,0 +1,12 @@
+<%- include('partials/nav', { title: 'Manage Music' }) %>
+
+<h3>Music Library</h3>
+<a href="/add-music">Add New Music</a>
+
+<ul>
+  <% musics.forEach(m => { %>
+    <li><%= m.title %> by <%= m.artist %> - $<%= m.price.toFixed(2) %></li>
+  <% }) %>
+</ul>
+
+<%- include('partials/footer') %>

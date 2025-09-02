@@ -1,0 +1,13 @@
+<%- include('partials/nav', { title: 'Checkout' }) %>
+
+<h2>Checkout</h2>
+<form method="POST" action="/checkout">
+  <label>Pay via:</label>
+  <select name="payment">
+    <option value="card">Card</option>
+    <option value="paypal">PayPal</option>
+  </select>
+  <button type="submit">Pay</button>
+</form>
+
+<%- include('partials/footer') %>

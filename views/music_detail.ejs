@@ -1,0 +1,9 @@
+<%- include('partials/nav', { title: `Song: ${title}` }) %>
+
+<h2>Song: <%= title %></h2>
+<form method="POST" action="/add-to-cart">
+  <input type="hidden" name="title" value="<%= title %>">
+  <button type="submit">Add to Cart</button>
+</form>
+
+<%- include('partials/footer') %>

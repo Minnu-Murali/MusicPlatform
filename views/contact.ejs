@@ -1,0 +1,11 @@
+<%- include('partials/nav', { title: 'Contact Us' }) %>
+
+<h2>Contact Us</h2>
+<form method="POST" action="/contact">
+  <label>Email: <input type="email" name="email" required></label><br>
+  <label>Message:</label><br>
+  <textarea name="message" rows="5" cols="30" required></textarea><br>
+  <button type="submit">Send</button>
+</form>
+
+<%- include('partials/footer') %>

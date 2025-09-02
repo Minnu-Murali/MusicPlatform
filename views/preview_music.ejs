@@ -1,0 +1,19 @@
+<%- include('partials/nav', { title: 'Preview Music' }) %>
+
+<h2>Music Previews</h2>
+
+<% if (isPremium) { %>
+  <ul>
+    <% musicList.forEach(song => { %>
+      <li>
+        <strong><%= song.title %></strong> by <%= song.artist %>
+        <button onclick="alert('🎵 Playing preview for <%= song.title %>')">Play Preview</button>
+      </li>
+    <% }) %>
+  </ul>
+<% } else { %>
+  <p>You must be a premium user to preview music.</p>
+  <a href="/profile">Upgrade to Premium</a>
+<% } %>
+
+<%- include('partials/footer') %>

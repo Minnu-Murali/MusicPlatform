@@ -1,0 +1,14 @@
+<%- include('partials/nav', { title: 'Purchase History' }) %>
+
+<h2>Past Purchases</h2>
+<% if (session.purchases && session.purchases.length) { %>
+  <ul>
+    <% session.purchases.forEach(item => { %>
+      <li><%= item %></li>
+    <% }) %>
+  </ul>
+<% } else { %>
+  <p>No past purchases.</p>
+<% } %>
+
+<%- include('partials/footer') %>

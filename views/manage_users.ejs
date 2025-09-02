@@ -1,0 +1,10 @@
+<%- include('partials/nav', { title: 'Manage Users' }) %>
+
+<h3>Users List</h3>
+<ul>
+  <% users.forEach(u => { %>
+    <li><%= u.username %></li>
+  <% }) %>
+</ul>
+
+<%- include('partials/footer') %>
